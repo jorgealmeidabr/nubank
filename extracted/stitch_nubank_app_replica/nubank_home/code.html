@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#313030",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb4ac",
+                        "on-secondary-fixed-variant": "#025300",
+                        "primary": "#6200a0",
+                        "tertiary": "#86000c",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed": "#2d004f",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container-high": "#ebe7e7",
+                        "primary-fixed": "#f2daff",
+                        "on-primary-container": "#e4c0ff",
+                        "background": "#fcf9f8",
+                        "surface-tint": "#8a1dd9",
+                        "on-surface": "#1c1b1b",
+                        "on-background": "#1c1b1b",
+                        "inverse-primary": "#e0b6ff",
+                        "secondary": "#036e00",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#56e242",
+                        "surface-container-highest": "#e5e2e1",
+                        "outline": "#7f7386",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#047300",
+                        "on-primary-fixed-variant": "#6b00af",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#ffbdb6",
+                        "surface-container-low": "#f6f3f2",
+                        "on-surface-variant": "#4d4354",
+                        "on-tertiary-fixed": "#410003",
+                        "surface": "#fcf9f8",
+                        "primary-container": "#820ad1",
+                        "surface-container": "#f0edec",
+                        "surface-bright": "#fcf9f8",
+                        "primary-fixed-dim": "#e0b6ff",
+                        "on-tertiary-fixed-variant": "#93000e",
+                        "secondary-container": "#70fd5a",
+                        "secondary-fixed": "#77ff60",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#d0c2d7",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#002200",
+                        "tertiary-container": "#b20014",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "stack-gap-sm": "8px",
+                        "stack-gap-md": "16px",
+                        "stack-gap-lg": "24px",
+                        "container-margin": "20px",
+                        "inline-gap": "12px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-xl-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-sm": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-xl-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen">
+<!-- Top App Bar -->
+<header class="bg-primary pt-12 pb-6 px-container-margin fixed top-0 w-full z-50 transition-all duration-300">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a modern, smiling individual with warm lighting against a clean, neutral background. The subject represents a tech-savvy professional in a bright, light-mode environment, reflecting the brand's friendly and accessible persona. High-end photography style with sharp focus and a minimalist aesthetic that integrates seamlessly with a premium financial application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjjVGwQP2tIgbeOMvrNymfBkhyarVSHPzof8JN0Y_VurBqD0cYUrIw4LahT8_3-51i35vH0U-zFzvN_vw7mptUKgg5F-mvcbquA-v6AjREjq3MOE8ZDMcXNudgmaM37I1pxRra09bDXWUwb1U1oiOIZR68EShNZdKIDXCX3Ts9zssdkYx17g5A4We_iU0OO97xhYE_Zn4MV9VQ-_uuIhDY6Saq-MK28d-n-as8gg-UTSRPykCu4CUfUK9zFZia21QedxXTQizfkaA">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-primary hover:opacity-80 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="text-on-primary hover:opacity-80 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="text-on-primary hover:opacity-80 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col">
+
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-primary">Olá, Usuário</h1>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-[190px] pb-24 overflow-x-hidden">
+<!-- Account Balance Section -->
+<section class="px-container-margin py-stack-gap-lg hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-center mb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Conta</h2>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">
+                R$ 1.250,00
+            </div>
+</section>
+<!-- Action Bar Carousel -->
+<section class="py-stack-gap-md mb-stack-gap-md">
+<div class="flex gap-stack-gap-md overflow-x-auto no-scrollbar px-container-margin">
+<!-- Pix -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="payments">payments</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Pix</span>
+</div>
+<!-- Pagar -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="barcode_scanner">barcode_scanner</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Pagar</span>
+</div>
+<!-- Pegar Emprestado -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="handshake">handshake</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Pegar Emprestado</span>
+</div>
+<!-- Transferir -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="move_up">move_up</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Transferir</span>
+</div>
+<!-- Depositar -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="move_to_inbox">move_to_inbox</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Depositar</span>
+</div>
+<!-- Recarga -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="stay_current_portrait">stay_current_portrait</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Recarga</span>
+</div>
+<!-- Doação -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="favorite">favorite</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Doação</span>
+</div>
+</div>
+</section>
+<!-- My Cards Section -->
+<section class="px-container-margin mb-stack-gap-lg">
+<div class="bg-surface-container rounded-xl p-5 flex items-center gap-4 hover:bg-surface-container-high transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-on-surface" data-icon="credit_card">credit_card</span>
+<span class="font-label-md text-label-md text-on-surface">Meus cartões</span>
+</div>
+</section>
+<!-- Info Cards Carousel -->
+<section class="mb-stack-gap-lg">
+<div class="flex gap-4 overflow-x-auto no-scrollbar px-container-margin">
+<div class="min-w-[280px] bg-surface-container rounded-xl p-5 flex flex-col justify-between hover:bg-surface-container-high transition-colors cursor-pointer">
+<p class="font-body-sm text-body-sm text-on-surface">
+                        Novidade: conheça o <span class="text-primary font-bold">novo shopping</span> com ofertas exclusivas para você.
+                    </p>
+</div>
+<div class="min-w-[280px] bg-surface-container rounded-xl p-5 flex flex-col justify-between hover:bg-surface-container-high transition-colors cursor-pointer">
+<p class="font-body-sm text-body-sm text-on-surface">
+                        Você tem até <span class="text-primary font-bold">R$ 25.000,00</span> disponíveis para empréstimo.
+                    </p>
+</div>
+<div class="min-w-[280px] bg-surface-container rounded-xl p-5 flex flex-col justify-between hover:bg-surface-container-high transition-colors cursor-pointer">
+<p class="font-body-sm text-body-sm text-on-surface">
+                        Organize sua vida financeira com as <span class="text-primary font-bold">Caixinhas</span> do Nu.
+                    </p>
+</div>
+</div>
+</section>
+<hr class="border-t border-outline-variant mx-container-margin mb-stack-gap-lg">
+<!-- Credit Card Section -->
+<section class="px-container-margin mb-stack-gap-lg hover:bg-surface-container-low transition-colors cursor-pointer group py-2">
+<div class="flex justify-between items-center mb-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="credit_card">credit_card</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Cartão de Crédito</h2>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Fatura atual</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">R$ 542,80</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Limite disponível de R$ 4.200,00</span>
+</div>
+</section>
+<hr class="border-t border-outline-variant mx-container-margin mb-stack-gap-lg">
+<!-- Loan Section -->
+<section class="px-container-margin mb-stack-gap-lg hover:bg-surface-container-low transition-colors cursor-pointer group py-2">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="handshake">handshake</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Empréstimo</h2>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Valor disponível de até R$ 25.000,00</p>
+</section>
+<hr class="border-t border-outline-variant mx-container-margin mb-stack-gap-lg">
+<!-- Next Payment Section -->
+<section class="px-container-margin mb-stack-gap-lg hover:bg-surface-container-low transition-colors cursor-pointer group py-2">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="calendar_today">calendar_today</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Próximo pagamento</h2>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Segunda-feira, 25 de Outubro</p>
+</section>
+<hr class="border-t border-outline-variant mx-container-margin mb-stack-gap-lg">
+<!-- Explore More Section -->
+<section class="px-container-margin mb-stack-gap-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-gap-md">Acompanhe também</h2>
+<div class="bg-surface-container rounded-xl p-5 flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-md text-label-md text-on-surface">Assistente de pagamentos</span>
+</div>
+<span class="bg-primary text-on-primary px-2 py-1 rounded text-[10px] font-bold">NOVO</span>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center bg-surface py-2 px-4 border-t border-outline-variant shadow-lg rounded-t-xl">
+<!-- Início (Active) -->
+<button class="flex flex-col items-center justify-center text-primary font-bold scale-110 transition-transform hover:bg-surface-container-low p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: &quot;FILL&quot; 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Início</span>
+</button>
+<!-- Planejamento -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm mt-1">Planejamento</span>
+</button>
+<!-- Shopping -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-sm text-label-sm mt-1">Shopping</span>
+</button>
+<!-- Novidades -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-label-sm text-label-sm mt-1">Novidades</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions for the visibility toggle
+        const visibilityBtn = document.querySelector('[data-icon="visibility"]');
+        let isVisible = true;
+        const balanceElement = document.querySelector('.font-headline-lg-mobile.text-headline-lg-mobile.font-bold.text-on-surface');
+        const creditBalanceElement = document.querySelectorAll('.font-headline-lg-mobile.text-headline-lg-mobile.font-bold.text-on-surface')[1];
+
+        visibilityBtn?.parentElement?.addEventListener('click', () => {
+            isVisible = !isVisible;
+            const icon = visibilityBtn;
+            icon.textContent = isVisible ? 'visibility' : 'visibility_off';
+            
+            if (!isVisible) {
+                balanceElement.innerHTML = '••••';
+                creditBalanceElement.innerHTML = '••••';
+            } else {
+                balanceElement.innerHTML = 'R$ 1.250,00';
+                creditBalanceElement.innerHTML = 'R$ 542,80';
+            }
+        });
+
+        // Simple scroll effect for header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+                header.classList.remove('py-6');
+                header.classList.add('py-4');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('py-6');
+                header.classList.remove('py-4');
+            }
+        });
+    </script>
+
+
+
+
+
+
+</body></html>

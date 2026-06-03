@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#313030",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#ffb4ac",
+                      "on-secondary-fixed-variant": "#025300",
+                      "primary": "#6200a0",
+                      "tertiary": "#86000c",
+                      "surface-variant": "#e5e2e1",
+                      "on-primary-fixed": "#2d004f",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface-container-high": "#ebe7e7",
+                      "primary-fixed": "#f2daff",
+                      "on-primary-container": "#e4c0ff",
+                      "background": "#fcf9f8",
+                      "surface-tint": "#8a1dd9",
+                      "on-surface": "#1c1b1b",
+                      "on-background": "#1c1b1b",
+                      "inverse-on-surface": "#f3f0ef",
+                      "inverse-primary": "#e0b6ff",
+                      "secondary": "#036e00",
+                      "surface-dim": "#dcd9d9",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#56e242",
+                      "surface-container-highest": "#e5e2e1",
+                      "outline": "#7f7386",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#047300",
+                      "on-primary-fixed-variant": "#6b00af",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-container": "#ffbdb6",
+                      "surface-container-low": "#f6f3f2",
+                      "on-surface-variant": "#4d4354",
+                      "on-tertiary-fixed": "#410003",
+                      "surface": "#fcf9f8",
+                      "primary-container": "#820ad1",
+                      "surface-container": "#f0edec",
+                      "surface-bright": "#fcf9f8",
+                      "primary-fixed-dim": "#e0b6ff",
+                      "on-tertiary-fixed-variant": "#93000e",
+                      "secondary-container": "#70fd5a",
+                      "secondary-fixed": "#77ff60",
+                      "surface-container-lowest": "#ffffff",
+                      "outline-variant": "#d0c2d7",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed": "#002200",
+                      "tertiary-container": "#b20014",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "stack-gap-sm": "8px",
+                      "stack-gap-md": "16px",
+                      "stack-gap-lg": "24px",
+                      "container-margin": "20px",
+                      "inline-gap": "12px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "headline-xl-mobile": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "headline-md": ["Hanken Grotesk"],
+                      "headline-xl": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"],
+                      "body-sm": ["Hanken Grotesk"],
+                      "label-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-xl-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- Top Navigation Header -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-container-margin py-4 bg-primary">
+<button class="hover:bg-surface-container-low p-2 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-primary">arrow_back</span>
+</button>
+<button class="hover:bg-surface-container-low p-2 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-primary">help</span>
+</button>
+</header>
+<main class="max-w-md mx-auto pb-32">
+<!-- Title & Subtitle Section -->
+<section class="px-container-margin mt-stack-gap-sm mb-stack-gap-lg">
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface mb-2">Área Pix</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Envie e receba pagamentos a qualquer hora e dia da semana, sem custo para pessoa física.</p>
+</section>
+<!-- Main Actions Grid (2x2) -->
+<section class="px-container-margin grid grid-cols-2 gap-inline-gap mb-stack-gap-lg">
+<!-- Action Item -->
+<button class="bg-surface-container-low p-stack-gap-md rounded-xl flex flex-col items-start gap-stack-gap-sm hover:bg-surface-container transition-all active:scale-95 duration-150 group">
+<span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">qr_code_scanner</span>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Pagar</span>
+</button>
+<!-- Action Item -->
+<button class="bg-surface-container-low p-stack-gap-md rounded-xl flex flex-col items-start gap-stack-gap-sm hover:bg-surface-container transition-all active:scale-95 duration-150 group">
+<span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">send_money</span>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Transferir</span>
+</button>
+<!-- Action Item -->
+<button class="bg-surface-container-low p-stack-gap-md rounded-xl flex flex-col items-start gap-stack-gap-sm hover:bg-surface-container transition-all active:scale-95 duration-150 group">
+<span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">request_quote</span>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Cobrar</span>
+</button>
+<!-- Action Item -->
+<button class="bg-surface-container-low p-stack-gap-md rounded-xl flex flex-col items-start gap-stack-gap-sm hover:bg-surface-container transition-all active:scale-95 duration-150 group">
+<span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">key</span>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Minhas chaves</span>
+</button>
+</section>
+<!-- Functional List Links -->
+<section class="px-container-margin space-y-unit mb-stack-gap-lg">
+<button class="w-full flex items-center justify-between py-stack-gap-md border-b border-outline-variant hover:bg-surface-container-lowest transition-colors group">
+<div class="flex items-center gap-inline-gap">
+<span class="material-symbols-outlined text-on-surface-variant">vpn_key</span>
+<span class="font-body-md text-body-md text-on-surface">Registrar ou trazer chaves</span>
+</div>
+<span class="material-symbols-outlined text-outline text-lg group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between py-stack-gap-md border-b border-outline-variant hover:bg-surface-container-lowest transition-colors group">
+<div class="flex items-center gap-inline-gap">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+<span class="font-body-md text-body-md text-on-surface">Configurar Pix</span>
+</div>
+<span class="material-symbols-outlined text-outline text-lg group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</section>
+<!-- Frequent Contacts -->
+<section class="mt-stack-gap-lg">
+<div class="px-container-margin mb-stack-gap-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Contatos frequentes</h2>
+</div>
+<div class="flex gap-stack-gap-md overflow-x-auto px-container-margin hide-scrollbar">
+<!-- Contact Avatar -->
+<div class="flex flex-col items-center gap-stack-gap-sm min-w-[72px] cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full bg-surface-container-high overflow-hidden border-2 border-primary-container p-0.5">
+<img alt="Contact" class="w-full h-full object-cover rounded-full" data-alt="Close-up professional studio portrait of a young man with a friendly expression, clear skin, and short dark hair. The lighting is bright and clean, typical of modern banking app user interface photography. The background is a solid, soft neutral gray which highlights the subject's face clearly. The overall aesthetic is minimalist and high-end, fitting for a premium financial technology platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTBVjWzrMwO3LP7pyuYqGgnst-WyPSooawMwr-t7uK7EoaqUyXudTgeYRg4iNIjDJfJCVH_7JKwgEN7OpjjRazJ4CO_1O3xkjhA10lV3rLFSsN6065ZPRl7Sw8cjxN_x7ELCwZsZ2L-waH26dQGh41Imi8CTiGAPFR3NU9I717QwbKBsVSvUErwM6IbuVtVKz3wN1Zl48XyW4mcKpHMEQyrgXmZlK4Lxg_7B8B7M3IzZomGCU1U0DUIvSw82KIXHVTn1s5LiwuGgo">
+</div>
+<span class="font-label-sm text-label-sm text-on-surface text-center truncate w-full">Ricardo</span>
+</div>
+<!-- Contact Avatar -->
+<div class="flex flex-col items-center gap-stack-gap-sm min-w-[72px] cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full bg-surface-container-high overflow-hidden border-2 border-transparent p-0.5">
+<img alt="Contact" class="w-full h-full object-cover rounded-full" data-alt="Vibrant lifestyle portrait of a woman with a genuine smile and expressive eyes, wearing casual professional attire. The setting is bright with soft, natural morning light that creates a clean and approachable mood for a fintech application. The visual style is focused on clarity and transparency, using a shallow depth of field to keep the focus strictly on the user profile image. The color palette is composed of natural skin tones and soft white backgrounds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1u1XR0gALXLDqPlkUsenfIpdr_nVbonaf23s74lAWJB017aFPC8JrRX1XjGirNUNhhgmpUBjyYXfEMFRe0xQwjg1dhGTRquCFH507l2FFs4_S_BS0lK8e8dA5JKNbr0SKkin4SNPw4wN1d8yi0mvmnHpzdV5RX1tQBQiQ_l8b_DKoVobbxM0T5NEAe7GV54A-G7pj3Mfkeo1HP7BF7AeBi2_ML4g0_fOomVfkW1-2oE3Gx9pFwRnNgtITTowU_HW1utJjPUNtD9A">
+</div>
+<span class="font-label-sm text-label-sm text-on-surface text-center truncate w-full">Beatriz</span>
+</div>
+<!-- Contact Avatar -->
+<div class="flex flex-col items-center gap-stack-gap-sm min-w-[72px] cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full bg-surface-container-high overflow-hidden border-2 border-transparent p-0.5">
+<img alt="Contact" class="w-full h-full object-cover rounded-full" data-alt="A clean, minimalist portrait of a man in a modern workspace environment with soft lighting and cool color tones. The image captures a sense of reliability and modern professionalism, suitable for a secure banking app contact list. The lighting is even and high-key, ensuring every detail is sharp and legible. The style reflects a corporate-modern aesthetic with a focus on human connection and digital efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT-sZ9MrNrs2Xi_MRgUNZZZBuv86Q6H94zGMoGX04FNQ7cWW7SnoHTRw_fJChjdUSG7khlsus-HfpkEd-IBb31NYfgfe91q4HNKfUeULWo7xj1e-74pU0Aouso6l99FXMc4cUaJe1Zkcn_hQl2d9UkI54_C_N6Hv7F3ET53VrDkZO5yG1nEQ3NcslUNTU6n93EEmOXJ_RBdgSHilLR6LXRiLyUyHGcG1VTtbHTdvqqESrD3_cf2SwIVqfVFZsmPgU8_yw4urtTtLE">
+</div>
+<span class="font-label-sm text-label-sm text-on-surface text-center truncate w-full">Lucas</span>
+</div>
+<!-- Contact Avatar -->
+<div class="flex flex-col items-center gap-stack-gap-sm min-w-[72px] cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full bg-surface-container-high overflow-hidden border-2 border-transparent p-0.5">
+<img alt="Contact" class="w-full h-full object-cover rounded-full" data-alt="Elegant and professional headshot of a woman in a bright, modern interior with soft-focus architectural elements in the background. The aesthetic is high-contrast and minimalist, with a palette of crisp whites and subtle greys. The lighting is soft and flattering, creating a premium feel for a digital finance experience. The subject has an approachable yet confident demeanor, embodying the values of empowerment and clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkia-3Yrsm_t8eVuQZSAasl-ZxKNjOwJTEX2g1cuyB0U2YpchuD6za5nDxoNPoXdk-jOAZJh-SIk2SDjU5bjCctspbu-Q2fX4_pefJfZVgp_pAb-cMPrz089S56_uac_n7QrJbyMWIxMhGZEBJcHOwDXdv4b4sfsn2WIkIB5_diuuOrTXn0fYDrsx5eH5MWEmneO5sjmY_yPdTERkdGdt7v7igQBJYnJ2f7Qq5AEfpLeNB9726DvBr9quUFrRV7ysq-Xv5LJqRGJ4">
+</div>
+<span class="font-label-sm text-label-sm text-on-surface text-center truncate w-full">Mariana</span>
+</div>
+<!-- Contact Avatar -->
+<div class="flex flex-col items-center gap-stack-gap-sm min-w-[72px] cursor-pointer active:scale-95 transition-transform">
+<div class="w-16 h-16 rounded-full bg-surface-container-high overflow-hidden border-2 border-transparent p-0.5">
+<div class="w-full h-full flex items-center justify-center bg-primary-container text-on-primary-container font-headline-md">JP</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface text-center truncate w-full">João Paulo</span>
+</div>
+</div>
+</section>
+<!-- New Feature Tip / Banner -->
+<section class="px-container-margin mt-stack-gap-lg">
+<div class="bg-surface-container-low p-stack-gap-md rounded-2xl flex gap-stack-gap-md items-center border border-outline-variant">
+<div class="bg-primary/10 p-3 rounded-full">
+<span class="material-symbols-outlined text-primary">security</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface">Proteção Pix</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ative seu limite diário e garanta mais segurança.</p>
+</div>
+<button class="text-primary font-label-md px-2 py-1">Ver</button>
+</div>
+</section>
+</main>
+<!-- Shared Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center bg-surface dark:bg-inverse-surface py-2 px-4 shadow-lg rounded-t-xl border-t border-outline-variant">
+<button class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary font-bold scale-110 transition-transform hover:bg-surface-container-low dark:hover:bg-surface-variant p-2 rounded-lg">
+<span class="material-symbols-outlined" data-weight="fill">home</span>
+<span class="font-label-sm text-label-sm">Início</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline transition-transform hover:bg-surface-container-low dark:hover:bg-surface-variant p-2 rounded-lg">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">Planejamento</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline transition-transform hover:bg-surface-container-low dark:hover:bg-surface-variant p-2 rounded-lg">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-sm text-label-sm">Shopping</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline transition-transform hover:bg-surface-container-low dark:hover:bg-surface-variant p-2 rounded-lg relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-sm text-label-sm">Novidades</span>
+<span class="absolute top-2 right-4 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+</nav>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('touchstart', function() {
+                this.classList.add('opacity-70');
+            });
+            button.addEventListener('touchend', function() {
+                this.classList.remove('opacity-70');
+            });
+        });
+    </script>
+
+
+
+
+
+
+
+
+</body></html>

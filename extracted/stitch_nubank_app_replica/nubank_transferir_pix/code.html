@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Nubank - Transferir Pix</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#2d004f",
+                        "on-surface-variant": "#4d4354",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#e0b6ff",
+                        "outline": "#7f7386",
+                        "primary-fixed": "#f2daff",
+                        "primary": "#6200a0",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-tertiary-fixed": "#410003",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#820ad1",
+                        "on-tertiary-container": "#ffbdb6",
+                        "tertiary-container": "#b20014",
+                        "surface-container-low": "#f6f3f2",
+                        "secondary-container": "#70fd5a",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#f0edec",
+                        "inverse-surface": "#313030",
+                        "inverse-on-surface": "#f3f0ef",
+                        "primary-fixed-dim": "#e0b6ff",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#fcf9f8",
+                        "secondary": "#036e00",
+                        "surface-bright": "#fcf9f8",
+                        "tertiary-fixed-dim": "#ffb4ac",
+                        "tertiary": "#86000c",
+                        "secondary-fixed": "#77ff60",
+                        "on-tertiary-fixed-variant": "#93000e",
+                        "on-primary-container": "#e4c0ff",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1c1b1b",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#ebe7e7",
+                        "on-secondary-container": "#047300",
+                        "on-secondary-fixed": "#002200",
+                        "secondary-fixed-dim": "#56e242",
+                        "on-background": "#1c1b1b",
+                        "background": "#fcf9f8",
+                        "surface-tint": "#8a1dd9",
+                        "outline-variant": "#d0c2d7",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#6b00af",
+                        "surface-variant": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#025300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-gap-sm": "8px",
+                        "stack-gap-md": "16px",
+                        "unit": "4px",
+                        "inline-gap": "12px",
+                        "stack-gap-lg": "24px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-xl-mobile": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "body-sm": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-xl-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #ffffff;
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .keypad-button:active {
+            background-color: #f0edec;
+            transform: scale(0.95);
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+            border-right: 2px solid #820ad1;
+        }
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #820ad1 }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-on-surface">
+<!-- Top Navigation Bar (Simplified for Task context) -->
+<header class="flex justify-between items-center w-full px-container-margin py-4 fixed top-0 z-20 bg-primary-container">
+<button aria-label="Voltar" class="p-2 -ml-2 hover:opacity-80 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined text-2xl text-white" data-icon="close">close</span>
+</button>
+
+<button aria-label="Ajuda" class="p-2 -mr-2 hover:opacity-80 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined text-2xl text-white" data-icon="help_outline">help_outline</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 pt-20 pb-[360px] px-container-margin flex flex-col justify-start">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile mt-4 mb-8 text-on-surface font-bold">
+            Qual é o valor da transferência?
+        </h1>
+<div class="flex flex-col">
+<div class="flex items-center">
+<span class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface-variant mr-1">R$</span>
+<div class="relative flex items-center">
+<span class="font-headline-xl-mobile text-headline-xl-mobile cursor-blink min-w-[4px] text-on-surface-variant" id="display-amount">0,00</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-4 flex items-center">
+<span class="font-bold text-on-surface mr-1">Saldo disponível:</span> 
+                R$ 1.250,45
+                <span class="material-symbols-outlined text-sm ml-2 cursor-pointer text-primary" data-icon="arrow_forward_ios">arrow_forward_ios</span>
+</p>
+</div>
+<!-- Optional Context Chip -->
+<div class="mt-8">
+<button class="inline-flex items-center px-4 py-2 bg-surface-container rounded-full hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined text-lg mr-2" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-label-md text-label-md">Ler QR code</span>
+</button>
+</div>
+</main>
+<!-- Fixed Keypad & Action -->
+<section class="fixed bottom-0 left-0 w-full bg-white z-30 flex flex-col items-center">
+<!-- Floating Action Button (Contextual) -->
+<div class="w-full px-container-margin mb-6 flex justify-end">
+<button class="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-white shadow-lg opacity-40 transition-all active:scale-95" disabled="" id="btn-continue">
+<span class="material-symbols-outlined text-2xl font-bold" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Custom Numeric Keypad -->
+<div class="w-full grid grid-cols-3 gap-y-2 pb-6 pt-2 bg-surface-container-lowest">
+<button class="keypad-button py-6 font-headline-md text-headline-md text-on-surface flex justify-center items-center transition-all duration-150" data-key="1">1</button>
+<button class="keypad-button py-6 font-headline-md text-headline-md text-on-surface flex justify-center items-center transition-all duration-150" data-key="2">2</button>
+<button class="keypad-button py-6 font-headline-md text-headline-md text-on-surface flex justify-center items-center transition-all duration-150" data-key="3">3</button>
+<button class="keypad-button py-6 font-headline-md text-headline-md text-on-surface flex justify-center items-center transition-all duration-150" data-key="4">4</button>
+<button class="keypad-button py-6 font-headline-md text-headline-md text-on-surface flex justify-center items-center transition-all duration-150" data-key="5">5</button>
+<button class="keypad-button py-6 font-headline-md text-headline-md text-on-surface flex justify-center items-center transition-all duration-150" data-key="6">6</button>
+<button class="keypad-button py-6 font-headline-md text-headline-md text-on-surface flex justify-center items-center transition-all duration-150" data-key="7">7</button>
+<button class="keypad-button py-6 font-headline-md text-headline-md text-on-surface flex justify-center items-center transition-all duration-150" data-key="8">8</button>
+<button class="keypad-button py-6 font-headline-md text-headline-md text-on-surface flex justify-center items-center transition-all duration-150" data-key="9">9</button>
+<div class="py-6"></div> <!-- Empty spacer -->
+<button class="keypad-button py-6 font-headline-md text-headline-md text-on-surface flex justify-center items-center transition-all duration-150" data-key="0">0</button>
+<button class="keypad-button py-6 font-headline-md text-headline-md text-on-surface flex justify-center items-center transition-all duration-150" data-key="backspace">
+<span class="material-symbols-outlined text-2xl" data-icon="backspace">backspace</span>
+</button>
+</div>
+</section>
+<script>
+        let currentRawValue = "";
+        const display = document.getElementById('display-amount');
+        const continueBtn = document.getElementById('btn-continue');
+
+        function formatCurrency(raw) {
+            if (!raw || raw === "0") return "0,00";
+            
+            let val = parseInt(raw);
+            let integerPart = Math.floor(val / 100);
+            let decimalPart = val % 100;
+
+            let formattedInteger = integerPart.toLocaleString('pt-BR');
+            let formattedDecimal = decimalPart.toString().padStart(2, '0');
+
+            return `${formattedInteger},${formattedDecimal}`;
+        }
+
+        function updateUI() {
+            display.textContent = formatCurrency(currentRawValue);
+            
+            // Enable/Disable continue button
+            if (currentRawValue && parseInt(currentRawValue) > 0) {
+                continueBtn.disabled = false;
+                continueBtn.classList.remove('opacity-40');
+                continueBtn.classList.add('opacity-100');
+            } else {
+                continueBtn.disabled = true;
+                continueBtn.classList.add('opacity-40');
+                continueBtn.classList.remove('opacity-100');
+            }
+
+            // Visual feedback for '0,00' state
+            if (!currentRawValue || parseInt(currentRawValue) === 0) {
+                display.classList.add('text-on-surface-variant');
+                display.classList.remove('text-on-surface');
+            } else {
+                display.classList.remove('text-on-surface-variant');
+                display.classList.add('text-on-surface');
+            }
+        }
+
+        document.querySelectorAll('.keypad-button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-key');
+
+                if (key === 'backspace') {
+                    currentRawValue = currentRawValue.slice(0, -1);
+                } else {
+                    // Prevent too many digits (simple cap for demo)
+                    if (currentRawValue.length < 12) {
+                        currentRawValue += key;
+                    }
+                }
+                
+                // Clean leading zeros
+                if (currentRawValue.length > 0) {
+                    currentRawValue = parseInt(currentRawValue).toString();
+                }
+
+                updateUI();
+                
+                // Haptic feedback simulation
+                if (window.navigator.vibrate) {
+                    window.navigator.vibrate(10);
+                }
+            });
+        });
+
+        // Initial UI state
+        updateUI();
+    </script>
+
+
+
+
+
+
+</body></html>

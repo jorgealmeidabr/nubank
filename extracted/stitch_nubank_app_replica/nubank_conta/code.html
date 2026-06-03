@@ -1,0 +1,312 @@
+<!DOCTYPE html><html class="light" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Nubank - Conta</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#313030",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb4ac",
+                    "on-secondary-fixed-variant": "#025300",
+                    "primary": "#6200a0",
+                    "tertiary": "#86000c",
+                    "surface-variant": "#e5e2e1",
+                    "on-primary-fixed": "#2d004f",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-high": "#ebe7e7",
+                    "primary-fixed": "#f2daff",
+                    "on-primary-container": "#e4c0ff",
+                    "background": "#fcf9f8",
+                    "surface-tint": "#8a1dd9",
+                    "on-surface": "#1c1b1b",
+                    "on-background": "#1c1b1b",
+                    "inverse-primary": "#e0b6ff",
+                    "secondary": "#036e00",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#56e242",
+                    "surface-container-highest": "#e5e2e1",
+                    "outline": "#7f7386",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#047300",
+                    "on-primary-fixed-variant": "#6b00af",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-container": "#ffbdb6",
+                    "surface-container-low": "#f6f3f2",
+                    "on-surface-variant": "#4d4354",
+                    "on-tertiary-fixed": "#410003",
+                    "surface": "#fcf9f8",
+                    "primary-container": "#820ad1",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "primary-fixed-dim": "#e0b6ff",
+                    "on-tertiary-fixed-variant": "#93000e",
+                    "secondary-container": "#70fd5a",
+                    "secondary-fixed": "#77ff60",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#d0c2d7",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#002200",
+                    "tertiary-container": "#b20014",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "stack-gap-sm": "8px",
+                    "stack-gap-md": "16px",
+                    "stack-gap-lg": "24px",
+                    "container-margin": "20px",
+                    "inline-gap": "12px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "headline-xl-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-xl": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "body-sm": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top Navigation -->
+<nav class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container fixed top-0 w-full z-50 flex justify-between items-center px-container-margin py-4">
+<div class="flex items-center gap-stack-gap-md">
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-primary">Conta</span>
+</div>
+<div class="flex items-center gap-stack-gap-md">
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="mt-20 px-container-margin space-y-stack-gap-lg">
+<!-- Balance Section -->
+<section class="py-stack-gap-md">
+<div class="flex items-center gap-2 mb-unit">
+<span class="font-label-md text-label-md text-on-surface-variant">Saldo disponível</span>
+</div>
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile font-bold text-on-surface">R$ 14.502,34</h1>
+</section>
+<!-- Movement Cards (Bento Style) -->
+<section class="grid grid-cols-2 gap-stack-gap-md">
+<div class="bg-surface-container-lowest p-stack-gap-md rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 flex flex-col justify-between aspect-square group active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">savings</span>
+<span class="material-symbols-outlined text-outline text-sm">chevron_right</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Dinheiro guardado</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">R$ 5.000,00</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-stack-gap-md rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 flex flex-col justify-between aspect-square group active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: &quot;FILL&quot; 1;">trending_up</span>
+<span class="material-symbols-outlined text-outline text-sm">chevron_right</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Rendimento total</p>
+<p class="font-body-md text-body-md font-semibold text-secondary">+R$ 142,50</p>
+</div>
+</div>
+</section>
+<!-- Action Buttons Horizontal Scroll -->
+<section class="flex overflow-x-auto no-scrollbar gap-stack-gap-md py-unit">
+<div class="flex flex-col items-center gap-stack-gap-sm min-w-[80px]">
+<button class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface">account_balance_wallet</span>
+</button>
+<span class="font-label-sm text-label-sm">Depositar</span>
+</div>
+<div class="flex flex-col items-center gap-stack-gap-sm min-w-[80px]">
+<button class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface">payments</span>
+</button>
+<span class="font-label-sm text-label-sm">Pagar</span>
+</div>
+<div class="flex flex-col items-center gap-stack-gap-sm min-w-[80px]">
+<button class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface">move_up</span>
+</button>
+<span class="font-label-sm text-label-sm">Transferir</span>
+</div>
+<div class="flex flex-col items-center gap-stack-gap-sm min-w-[80px]">
+<button class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface">request_quote</span>
+</button>
+<span class="font-label-sm text-label-sm">Emprestar</span>
+</div>
+<div class="flex flex-col items-center gap-stack-gap-sm min-w-[80px]">
+<button class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface">add_card</span>
+</button>
+<span class="font-label-sm text-label-sm">Cobrar</span>
+</div>
+</section>
+<!-- Divider -->
+<hr class="border-outline-variant/30">
+<!-- History Section -->
+<section class="space-y-stack-gap-md pb-10">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">Histórico</h2>
+</div>
+<!-- Search Bar -->
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-3 pl-12 pr-4 font-body-sm text-body-sm focus:ring-2 focus:ring-primary/20 transition-shadow" placeholder="Buscar no histórico" type="text">
+</div>
+<!-- Transaction List -->
+<div class="space-y-unit">
+<div class="py-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">Ontem</p>
+<!-- Item 1 -->
+<div class="flex items-center gap-stack-gap-md py-4 active:bg-surface-container transition-colors">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">shopping_bag</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md font-semibold text-on-surface">Compra no débito</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Supermercado Pão de Açúcar</p>
+</div>
+<div class="text-right">
+<p class="font-body-md text-body-md font-semibold text-on-surface">R$ 145,20</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-stack-gap-md py-4 active:bg-surface-container transition-colors">
+<div class="w-12 h-12 bg-primary-container/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">call_received</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md font-semibold text-on-surface">Transferência recebida</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Marina Silva Santos</p>
+</div>
+<div class="text-right">
+<p class="font-body-md text-body-md font-semibold text-primary">R$ 2.500,00</p>
+</div>
+</div>
+</div>
+<div class="py-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">24 de Mai</p>
+<!-- Item 3 -->
+<div class="flex items-center gap-stack-gap-md py-4 active:bg-surface-container transition-colors">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">call_made</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md font-semibold text-on-surface">Transferência enviada</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pix - Restaurante Central</p>
+</div>
+<div class="text-right">
+<p class="font-body-md text-body-md font-semibold text-on-surface">R$ 58,00</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center gap-stack-gap-md py-4 active:bg-surface-container transition-colors">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">bolt</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md font-semibold text-on-surface">Pagamento de boleto</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ENEL Distribuidora</p>
+</div>
+<div class="text-right">
+<p class="font-body-md text-body-md font-semibold text-on-surface">R$ 212,45</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center bg-surface dark:bg-inverse-surface py-2 px-4 shadow-lg rounded-t-xl border-t border-outline-variant dark:border-outline">
+<!-- Início -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low dark:hover:bg-surface-variant p-2 rounded-lg transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">Início</span>
+</button>
+<!-- Planejamento (Active) -->
+<button class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary font-bold scale-110 transition-transform p-2 rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm mt-1">Planejamento</span>
+</button>
+<!-- Shopping -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low dark:hover:bg-surface-variant p-2 rounded-lg transition-all">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-sm text-label-sm mt-1">Shopping</span>
+</button>
+<!-- Novidades -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low dark:hover:bg-surface-variant p-2 rounded-lg transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-sm text-label-sm mt-1">Novidades</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for balance hiding (toggle)
+        document.querySelector('h1').addEventListener('click', function() {
+            if (this.innerText === 'R$ 14.502,34') {
+                this.innerText = '••••••••';
+            } else {
+                this.innerText = 'R$ 14.502,34';
+            }
+        });
+
+        // Search highlight effect
+        const searchInput = document.querySelector('input');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('shadow-md');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('shadow-md');
+        });
+    </script>
+
+
+
+
+</body></html>
